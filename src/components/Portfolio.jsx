@@ -9,13 +9,9 @@ import {
   FaCss3Alt,
   FaJsSquare,
   FaReact,
-  FaNodeJs,
   FaGithub,
   FaLinkedin,
-  FaExternalLinkAlt,
-  FaFacebookF,
-  FaTwitter,
-  FaInstagram,
+  FaFacebook,
   FaGraduationCap,
   FaSchool,
   FaUniversity,
@@ -23,38 +19,26 @@ import {
   FaEnvelope,
   FaPhone,
   FaMapMarkerAlt,
-  FaJava,
-  FaBootstrap,
-  FaPython,
-  FaFacebook,
+  FaBullhorn,
+  FaChartLine,
+  FaSearch,
+  FaShareAlt,
+  FaAmazon,
+  FaSpotify,
+  FaGlobe,
 } from "react-icons/fa";
 import {
-  SiMongodb,
-  SiExpress,
   SiFigma,
-  SiTypescript,
-  SiNextdotjs,
-  SiJquery,
-  SiIntellijidea,
-  SiEclipseide,
+  SiGoogleads,
+  SiMeta,
+  SiSemrush,
+  SiGoogleanalytics,
+  SiCanva,
+  SiClickup,
+  SiGooglesearchconsole,
 } from "react-icons/si";
-import { DiMysql } from "react-icons/di";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// AWS Custom Icon
-const AWSIcon = ({ size = 32, className = "text-orange-500" }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm-1.5 14.25h-3v-1.5h3v1.5zm0-3h-3v-1.5h3v1.5zm0-3h-3v-1.5h3v1.5zm7.5 6h-3v-1.5h3v1.5zm0-3h-3v-1.5h3v1.5zm0-3h-3v-1.5h3v1.5z" />
-  </svg>
-);
 
 const Portfolio = () => {
   const [activeSection, setActiveSection] = useState("about");
@@ -135,124 +119,90 @@ const Portfolio = () => {
         scrollTrigger: { trigger: treeRef.current, start: "top 80%" },
       }
     );
-    gsap.from(
-      ".tree-line",
-      { scaleY: 0, duration: 1, stagger: 0.2, ease: "power3.out" },
-      "-=0.6"
-    );
   }, []);
 
-  // SKILLS DATA
+  // SKILLS DATA (Updated with Complete SEO & Social Media Handling)
   const skills = {
-    frontend: [
-      { Icon: FaHtml5, name: "HTML5", level: 95 },
-      { Icon: FaCss3Alt, name: "CSS3", level: 92 },
-      { Icon: FaJsSquare, name: "JavaScript", level: 90 },
-      { Icon: FaReact, name: "React", level: 88 },
-      { Icon: SiTypescript, name: "TypeScript", level: 85 },
-      { Icon: SiNextdotjs, name: "Next.js", level: 80 },
-      { Icon: FaBootstrap, name: "Bootstrap", level: 75 },
-      { Icon: SiJquery, name: "jQuery", level: 70 },
+    performanceMarketing: [
+      { Icon: SiMeta, name: "Meta Ads (FB/IG)", level: 95 },
+      { Icon: SiGoogleads, name: "Google Ads", level: 90 },
+      { Icon: FaAmazon, name: "Amazon Ads", level: 85 },
+      { Icon: FaSpotify, name: "Spotify Ads", level: 80 },
     ],
-    backend: [
-      { Icon: FaNodeJs, name: "Node.js", level: 90 },
-      { Icon: SiExpress, name: "Express", level: 88 },
-      { Icon: SiMongodb, name: "MongoDB", level: 85 },
-      { Icon: DiMysql, name: "MySQL", level: 80 },
-      { Icon: FaJava, name: "Java", level: 78 },
-      { Icon: FaPython, name: "Python", level: 82 },
-      { Icon: AWSIcon, name: "AWS", level: 75 },
+    seoMastery: [
+      { Icon: FaSearch, name: "On-Page & Off-Page SEO", level: 95 },
+      { Icon: FaGlobe, name: "Technical SEO & Core Vitals", level: 92 },
+      { Icon: SiSemrush, name: "Semrush & Keyword Research", level: 90 },
+      { Icon: SiGooglesearchconsole, name: "Google Search Console", level: 95 },
     ],
-    design: [
-      { Icon: SiFigma, name: "Figma", level: 85 },
-      { Icon: FaReact, name: "UI/UX", level: 90 },
-      { Icon: FaCss3Alt, name: "Tailwind", level: 80 },
+    socialMediaHandling: [
+      { Icon: FaShareAlt, name: "Social Media Strategy & Mgmt", level: 95 },
+      { Icon: SiCanva, name: "Canva Creatives & Ads Design", level: 92 },
+      { Icon: FaBullhorn, name: "Brand Growth & Engagement", level: 90 },
+      { Icon: SiGoogleanalytics, name: "GA4 Traffic & Analytics", level: 88 },
     ],
-    tools: [
-      { Icon: FaGithub, name: "Git/GitHub", level: 95 },
-      { Icon: FaReact, name: "VS Code", level: 92 },
-      { Icon: SiIntellijidea, name: "IntelliJ IDEA", level: 88 },
-      { Icon: SiEclipseide, name: "Eclipse", level: 85 },
-      { Icon: FaLaptopCode, name: "Postman", level: 90 },
+    toolsAndTech: [
+      { Icon: SiClickup, name: "ClickUp Management", level: 85 },
+      { Icon: SiFigma, name: "Figma UI/UX Design", level: 80 },
+      { Icon: FaHtml5, name: "HTML5 / CSS3 / Tailwind", level: 90 },
+      { Icon: FaGithub, name: "Git, GitHub & Deployment", level: 82 },
     ],
   };
 
   // PROJECTS DATA
   const projects = [
     {
-      title: "OBS Agency",
-      desc: "Modern Agency Website with GSAP Animations",
-      tech: ["HTML", "CSS", "JavaScript", "GSAP"],
+      title: "Qualityveda Lead Gen Campaigns",
+      desc: "Meta & Google Ads campaigns driving high-intent B2B leads and lowering CPA.",
+      tech: ["Meta Ads", "Google Ads", "GA4", "Semrush"],
       img: "/assets/Agency.avif",
-      live: "https://sumitmishra84.github.io/obys-agency/",
-      github: "https://github.com/sumitmishra84/obys-agency",
+      live: "https://qualityveda.co",
+      github: "https://github.com/sumitmishra84",
     },
     {
-      title: "Password Generator",
-      desc: "Secure & Customizable Password Tool",
-      tech: ["React", "Tailwind CSS"],
+      title: "Core Web Vitals & Advanced SEO Audit",
+      desc: "Comprehensive technical SEO overhaul, improving site speed, rankings, and indexation.",
+      tech: ["Technical SEO", "Search Console", "Semrush", "Core Web Vitals"],
       img: "/assets/Pass-Generater.avif",
-      live: "https://password-generator-sumit.netlify.app",
-      github: "https://github.com/sumitmishra84/password-generator",
+      live: "https://qualityveda.co",
+      github: "https://github.com/sumitmishra84",
     },
     {
-      title: "Weather Application",
-      desc: "Real-time Weather with API",
-      tech: ["HTML", "CSS", "JavaScript"],
-      img: "/assets/Weather-application.avif",
-      live: "https://sumitmishra84.github.io/Weather-Application/",
-      github: "https://github.com/sumitmishra84/Weather-Application",
-    },
-    {
-      title: "Cyber Shield-1",
-      desc: "Cybersecurity Landing Page",
-      tech: ["React", "Tailwind", "Framer Motion"],
-      img: "/assets/Cyber Shield-1.avif",
-      live: "https://cybershieldtechnologies.com/",
-      github: "https://github.com/sumitmishra84/cybershield-1",
-    },
-    {
-      title: "Cyber Shield-2",
-      desc: "Advanced Security Dashboard (In Progress)",
-      tech: ["React", "Node.js", "MongoDB", "JWT"],
-      img: "/assets/Cyber Shield-2.avif",
-      live: "#",
-      github: "https://github.com/sumitmishra84/cybershield-2",
-    },
-    {
-      title: "CRM System",
-      desc: "Customer Relationship Management",
-      tech: ["React", "Node.js", "Express", "MongoDB"],
+      title: "Social Media Brand Growth",
+      desc: "End-to-end social media handling, content scheduling, and engagement campaigns.",
+      tech: ["Social Media", "Canva", "Meta Ads", "Analytics"],
       img: "/assets/CRM.avif",
       live: "#",
-      github: "https://github.com/sumitmishra84/crm-system",
+      github: "https://github.com/sumitmishra84",
     },
   ];
 
+  // EXPERIENCE DATA
   const experiences = [
     {
-      company: "Cybershield",
-      role: "Full Stack Developer",
-      duration: "Nov 2025 – Present",
-      desc: "Building secure MERN dashboards with JWT, OWASP standards & real-time features.",
-      icon: "C",
+      company: "Qualityveda Pvt Ltd, Noida",
+      role: "Digital Marketing Executive",
+      duration: "Sep 2026 – Present",
+      desc: "Managing performance marketing campaigns (Meta Ads, Google Ads), executing Technical & On-Page SEO, fixing Core Web Vitals, and handling social media brand growth.",
+      icon: "Q",
     },
     {
-      company: "Webikka, Maharashtra",
-      role: "Full Stack Developer",
-      duration: "Sep 2025 – Nov 2025",
-      desc: "Developed full-stack e-commerce platform with Stripe & UPI integration.",
-      icon: "W",
+      company: "Money King Financial Services Pvt. Ltd.",
+      role: "Digital Marketing Executive",
+      duration: "Aug 2025 – Aug 2026",
+      desc: "Handled digital marketing strategies, campaign ad setups, social media promotions, and digital platform optimizations for corporate growth.",
+      icon: "M",
     },
     {
       company: "NIELIT Delhi",
-      role: "Full Stack Intern",
-      duration: "Jan 2025 – July 2025",
-      desc: "Worked on government web portals using MERN stack & REST APIs.",
+      role: "Digital Marketing & Web Intern",
+      duration: "Jan 2025 – Aug 2025",
+      desc: "Handled digital outreach campaigns, assisted with portal optimizations, and supported online training visibility and web registrations.",
       icon: "N",
     },
   ];
 
+  // EDUCATION DATA
   const education = [
     {
       degree: "Class 10th",
@@ -277,7 +227,7 @@ const Portfolio = () => {
     },
     {
       degree: "PG Diploma in Web Design",
-      institution: "Government College Lucknow",
+      institution: "Government Polytechnic College",
       year: "2023",
       grade: "76%",
       Icon: FaLaptopCode,
@@ -299,10 +249,10 @@ const Portfolio = () => {
 
     emailjs
       .sendForm(
-        "service_ubtj4or",           // SERVICE ID
-        "template_mf9hrc3",         // TEMPLATE ID
+        "service_ubtj4or",
+        "template_mf9hrc3",
         formRef.current,
-        "buS4AOHUQ4QUE3Tq0"     // ← YEH APNA USER ID DAALO (EmailJS Account se)
+        "buS4AOHUQ4QUE3Tq0"
       )
       .then(
         () => {
@@ -409,22 +359,6 @@ const Portfolio = () => {
           />
         </div>
 
-        {/* Particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(12)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-1 h-1 md:w-2 md:h-2 bg-cyan-400/30 rounded-full animate-float"
-              style={{
-                left: `${15 + Math.random() * 70}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${i * 0.3}s`,
-                animationDuration: `${10 + Math.random() * 10}s`,
-              }}
-            />
-          ))}
-        </div>
-
         <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-10">
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div className="space-y-6">
@@ -435,32 +369,31 @@ const Portfolio = () => {
                 </span>
               </h1>
               <p className="text-3xl md:text-4xl font-bold text-white">
-                Full Stack Developer
+                Digital Marketing Executive
               </p>
               <p className="text-lg md:text-xl text-cyan-300">
-                Web Designer • UI/UX • Problem Solver
+                Performance Marketing • SEO Specialist • Social Media Handling
               </p>
               <p className="text-gray-300 text-base md:text-lg max-w-xl">
-                I build{" "}
+                Specializing in{" "}
                 <span className="text-cyan-400 font-bold">
-                  fast, secure, beautiful
+                  Advanced SEO, Meta/Google/Amazon Ads & Social Media Management
                 </span>{" "}
-                web apps using{" "}
-                <span className="text-cyan-300 font-bold">MERN Stack</span>.
+                to drive organic traffic, brand engagement, and high-converting leads.
               </p>
 
               <div className="grid grid-cols-3 gap-4 max-w-sm">
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
                   <h3 className="text-3xl font-bold text-cyan-400">1+</h3>
-                  <p className="text-xs text-gray-300">Years</p>
+                  <p className="text-xs text-gray-300">Experience</p>
                 </div>
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
-                  <h3 className="text-3xl font-bold text-cyan-400">20+</h3>
-                  <p className="text-xs text-gray-300">Projects</p>
+                  <h3 className="text-3xl font-bold text-cyan-400">15+</h3>
+                  <p className="text-xs text-gray-300">Campaigns</p>
                 </div>
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
                   <h3 className="text-3xl font-bold text-cyan-400">100%</h3>
-                  <p className="text-xs text-gray-300">Satisfaction</p>
+                  <p className="text-xs text-gray-300">Dedication</p>
                 </div>
               </div>
 
@@ -469,7 +402,7 @@ const Portfolio = () => {
                   onClick={() => scrollToSection("projects")}
                   className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-full shadow-xl hover:scale-105 transition"
                 >
-                  <span className="relative z-10">View Work</span>
+                  <span className="relative z-10">View Campaigns</span>
                 </button>
                 <button
                   onClick={() => scrollToSection("contact")}
@@ -496,12 +429,6 @@ const Portfolio = () => {
             </div>
           </div>
         </div>
-
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-8 h-14 border-2 border-cyan-400 rounded-full flex justify-center">
-            <div className="w-2 h-6 bg-cyan-400 rounded-full mt-2 animate-pulse" />
-          </div>
-        </div>
       </section>
 
       {/* SKILLS SECTION */}
@@ -512,9 +439,9 @@ const Portfolio = () => {
       >
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-3">
-            Skills
+            Expertise & Skills
           </h2>
-          <p className="text-gray-400">Hover to see proficiency</p>
+          <p className="text-gray-400">SEO, Performance Marketing & Social Media Strategy</p>
         </div>
 
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
@@ -522,12 +449,12 @@ const Portfolio = () => {
             <div key={cat} className="group perspective-1000">
               <div
                 className="relative preserve-3d group-hover:rotate-y-180 transition-all duration-700"
-                style={{ minHeight: "580px" }}
+                style={{ minHeight: "520px" }}
               >
                 {/* Front */}
                 <div className="absolute inset-0 backface-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-xl rounded-3xl p-8 border border-cyan-500/30 shadow-2xl overflow-y-auto">
                   <h3 className="text-2xl font-bold text-cyan-300 text-center mb-6 capitalize">
-                    {cat}
+                    {cat.replace(/([A-Z])/g, ' $1')}
                   </h3>
                   <div className="grid grid-cols-2 gap-4">
                     {list.map(({ Icon, name }) => (
@@ -535,7 +462,7 @@ const Portfolio = () => {
                         key={name}
                         className="flex flex-col items-center p-3 rounded-xl bg-white/5 hover:bg-cyan-500/10 transition min-h-[80px] justify-center"
                       >
-                        <Icon size={32} className="text-cyan-400 mb-2" />
+                        <Icon className="text-cyan-400 mb-2" size={32} />
                         <span className="text-xs text-gray-300 text-center">
                           {name}
                         </span>
@@ -625,9 +552,9 @@ const Portfolio = () => {
         className="py-20 px-6 bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white"
       >
         <h2 className="text-5xl md:text-6xl font-black text-center text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-4">
-          Projects
+          Campaigns & Projects
         </h2>
-        <p className="text-center text-gray-400 mb-12">Click to explore live</p>
+        <p className="text-center text-gray-400 mb-12">Click to explore work</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {projects.map((proj, i) => (
@@ -636,20 +563,6 @@ const Portfolio = () => {
               id={`box-proj-${i}`}
               className="group relative transform-gpu"
               style={{ transformStyle: "preserve-3d" }}
-              onMouseMove={(e) => {
-                const card = e.currentTarget;
-                const { left, top, width, height } =
-                  card.getBoundingClientRect();
-                const x = (e.clientX - left) / width - 0.5;
-                const y = (e.clientY - top) / height - 0.5;
-                card.style.transform = `perspective(1000px) rotateY(${
-                  x * 20
-                }deg) rotateX(${-y * 20}deg) scale(1.05)`;
-              }}
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.transform =
-                  "perspective(1000px) rotateY(0) rotateX(0) scale(1)")
-              }
               onClick={() => handleBoxClick(`proj-${i}`)}
             >
               <div className="relative h-full bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl transition-all duration-500 group-hover:border-cyan-400">
@@ -660,20 +573,12 @@ const Portfolio = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     onError={(e) =>
                       (e.target.src =
-                        "https://via.placeholder.com/400x200/1e293b/06b6d4?text=No+Image")
+                        "https://via.placeholder.com/400x200/1e293b/06b6d4?text=Marketing+Campaign")
                     }
                   />
-                  {proj.live !== "#" && (
-                    <a
-                      href={proj.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      LIVE
-                    </a>
-                  )}
+                  <span className="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                    LIVE
+                  </span>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-cyan-300 mb-2">
@@ -700,16 +605,7 @@ const Portfolio = () => {
                       className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-2.5 rounded-xl text-center font-bold text-sm hover:shadow-lg hover:shadow-cyan-500/50 transition flex items-center justify-center gap-2"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      Live Demo
-                    </a>
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 border-2 border-cyan-500 text-cyan-300 py-2.5 rounded-xl text-center font-bold text-sm hover:bg-cyan-500 hover:text-white transition flex items-center justify-center gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      Code
+                      Live Link
                     </a>
                   </div>
                 </div>
@@ -760,7 +656,7 @@ const Portfolio = () => {
           Get In Touch
         </h2>
         <p className="text-center text-gray-400 mb-12">
-          Let's build something amazing!
+          Let's grow your brand together!
         </p>
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
@@ -796,7 +692,7 @@ const Portfolio = () => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">Location</p>
-                    <p className="text-white font-medium">Noida, Delhi</p>
+                    <p className="text-white font-medium">Noida, Uttar Pradesh</p>
                   </div>
                 </div>
               </div>
@@ -821,7 +717,7 @@ const Portfolio = () => {
                   rel="noopener noreferrer"
                   className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center hover:scale-110 transition shadow-lg"
                 >
-                  <Icon size={20} className="text-white" />
+                  <Icon className="text-white" size={20} />
                 </a>
               ))}
             </div>
@@ -902,96 +798,15 @@ const Portfolio = () => {
       {/* FOOTER SECTION */}
       <footer className="relative py-20 px-6 bg-[#0a0e17] text-white overflow-hidden">
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f172a] to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg
-            className="w-full h-32"
-            viewBox="0 0 1440 320"
-            preserveAspectRatio="none"
-          >
-            <path
-              fill="#0f172a"
-              fillOpacity="0.8"
-              d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,133.3C672,117,768,139,864,170.7C960,203,1056,245,1152,245.3C1248,245,1344,203,1392,181.3L1440,160L1440,320L0,320Z"
-            />
-          </svg>
-        </div>
-
         <div className="relative z-10 text-center">
           <h3 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-2">
             Sumit Mishra
           </h3>
           <p className="text-gray-400 mb-8">
-            Full Stack Developer • UI/UX • Problem Solver
+            Digital Marketing Executive • Advanced SEO • Social Media Handling
           </p>
-
-          <div className="flex justify-center gap-6 mb-8">
-            {[
-              {
-                Icon: FaFacebookF,
-                color: "from-blue-500 to-blue-700",
-                href: "https://www.facebook.com/profile.php?id=100053516353949",
-              },
-              {
-                Icon: FaTwitter,
-                color: "from-cyan-400 to-blue-600",
-                href: "#",
-              },
-              {
-                Icon: FaInstagram,
-                color: "from-pink-500 to-purple-600",
-                href: "#",
-              },
-              {
-                Icon: FaLinkedin,
-                color: "from-blue-600 to-cyan-500",
-                href: "https://www.linkedin.com/in/sumit-mishra-918813262/",
-              },
-              {
-                Icon: FaGithub,
-                color: "from-gray-400 to-gray-600",
-                href: "https://github.com/sumitmishra84",
-              },
-            ].map(({ Icon, color, href }, i) => (
-              <a
-                key={i}
-                href={href || "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-14 h-14 bg-gradient-to-br ${color} rounded-2xl flex items-center justify-center shadow-lg hover:scale-125 transition-all duration-500 group`}
-              >
-                <Icon
-                  size={20}
-                  className="text-white group-hover:animate-spin"
-                />
-              </a>
-            ))} 
-          </div>
-
-          <div className="flex justify-center mb-8">
-            <a
-              href="mailto:sm0141136@gmail.com"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
-              Message Me
-            </a>
-          </div>
-
           <p className="text-sm text-gray-500">
-            © 2025 Sumit Mishra. Crafted with love
+            © 2026 Sumit Mishra. All rights reserved.
           </p>
         </div>
       </footer>
