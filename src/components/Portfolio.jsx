@@ -389,7 +389,7 @@ const Portfolio = () => {
       {isMobile && (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0F172A]/95 backdrop-blur-xl border-b border-cyan-500/30">
           <div className="flex justify-between items-center px-5 py-4">
-            <h1 className="text-xl font-bold text-cyan-400">Sumit</h1>
+            <h1 className="text-xl font-bold text-cyan-400">Kishan</h1>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="text-cyan-400"
@@ -798,7 +798,7 @@ const Portfolio = () => {
                 },
                 {
                   Icon: FaLinkedin,
-                  href: "https://www.linkedin.com/in/sumit-mishra-918813262",
+                  href: "https://linkedin.com/in/kishan-baranwal-720a62222",
                 },
                 {
                   Icon: FaFacebook,
