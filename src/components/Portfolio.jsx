@@ -11,6 +11,7 @@ import {
   FaReact,
   FaGithub,
   FaLinkedin,
+  FaInstagram,
   FaFacebook,
   FaGraduationCap,
   FaSchool,
@@ -26,6 +27,17 @@ import {
   FaAmazon,
   FaSpotify,
   FaGlobe,
+  FaWhatsapp,
+  FaServer,
+
+  // SEO & Digital Marketing Icons
+  FaImage,
+  FaFileAlt,
+  FaSpellCheck,
+  FaCopy,
+  FaPenNib,
+  FaSitemap,
+  FaTachometerAlt,
 } from "react-icons/fa";
 import {
   SiFigma,
@@ -36,6 +48,8 @@ import {
   SiCanva,
   SiClickup,
   SiGooglesearchconsole,
+  SiHubspot, // CRM Management
+  SiSalesforce, // Lead Management
 } from "react-icons/si";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -61,7 +75,11 @@ const Portfolio = () => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace("#", "") || "about";
       setActiveSection(hash);
-      setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }), 100);
+      setTimeout(
+        () =>
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" }),
+        100,
+      );
     };
     handleHashChange();
     window.addEventListener("hashchange", handleHashChange);
@@ -87,10 +105,17 @@ const Portfolio = () => {
           }
         });
       },
-      { threshold: 0.6, rootMargin: "0px 0px -40% 0px" }
+      { threshold: 0.6, rootMargin: "0px 0px -40% 0px" },
     );
 
-    ["about", "skills", "experience", "projects", "education", "contact"].forEach((id) => {
+    [
+      "about",
+      "skills",
+      "experience",
+      "projects",
+      "education",
+      "contact",
+    ].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -117,131 +142,190 @@ const Portfolio = () => {
         stagger: 0.15,
         ease: "back.out(1.5)",
         scrollTrigger: { trigger: treeRef.current, start: "top 80%" },
-      }
+      },
     );
   }, []);
 
-  // SKILLS DATA (Updated with Complete SEO & Social Media Handling)
+  // SKILLS DATA (Performance Marketing me WhatsApp Marketing aur Hostinger add kiya gaya hai)
   const skills = {
     performanceMarketing: [
       { Icon: SiMeta, name: "Meta Ads (FB/IG)", level: 95 },
       { Icon: SiGoogleads, name: "Google Ads", level: 90 },
-      { Icon: FaAmazon, name: "Amazon Ads", level: 85 },
-      { Icon: FaSpotify, name: "Spotify Ads", level: 80 },
+      { Icon: FaWhatsapp, name: "WhatsApp Marketing", level: 95 },
+      { Icon: FaServer, name: "Hostinger Setup & Ads", level: 88 },
     ],
     seoMastery: [
       { Icon: FaSearch, name: "On-Page & Off-Page SEO", level: 95 },
-      { Icon: FaGlobe, name: "Technical SEO & Core Vitals", level: 92 },
-      { Icon: SiSemrush, name: "Semrush & Keyword Research", level: 90 },
+      { Icon: FaGlobe, name: "Technical SEO & Website Audits", level: 94 },
+      { Icon: SiSemrush, name: "Semrush & Ubersuggest", level: 92 },
       { Icon: SiGooglesearchconsole, name: "Google Search Console", level: 95 },
+      { Icon: FaImage, name: "Favicon & Image SEO Optimization", level: 90 },
+      { Icon: FaFileAlt, name: "Content SEO & Optimization", level: 92 },
+      {
+        Icon: FaSpellCheck,
+        name: "Grammarly – Content Proofreading",
+        level: 90,
+      },
+      { Icon: FaCopy, name: "Duplichecker – Plagiarism Checking", level: 90 },
+      { Icon: FaPenNib, name: "SEO Content Writing & Optimization", level: 90 },
+      {
+        Icon: FaChartLine,
+        name: "Keyword Research & Competitor Analysis",
+        level: 93,
+      },
+      { Icon: FaSitemap, name: "XML Sitemap & Robots.txt", level: 92 },
+      { Icon: FaTachometerAlt, name: "Core Web Vitals & PageSpeed", level: 88 },
     ],
     socialMediaHandling: [
-      { Icon: FaShareAlt, name: "Social Media Strategy & Mgmt", level: 95 },
-      { Icon: SiCanva, name: "Canva Creatives & Ads Design", level: 92 },
+      { Icon: SiGoogleanalytics, name: "GA4 Traffic & Analytics", level: 92 },
+      { Icon: FaShareAlt, name: "Social Media Strategy", level: 95 },
+      { Icon: SiCanva, name: "Canva Creatives & Ads", level: 90 },
       { Icon: FaBullhorn, name: "Brand Growth & Engagement", level: 90 },
-      { Icon: SiGoogleanalytics, name: "GA4 Traffic & Analytics", level: 88 },
+      {
+        Icon: FaInstagram,
+        name: "Instagram Reels & Content Management",
+        level: 92,
+      },
+      {
+        Icon: FaLinkedin,
+        name: "Facebook, Instagram & LinkedIn Management",
+        level: 90,
+      },
     ],
     toolsAndTech: [
-      { Icon: SiClickup, name: "ClickUp Management", level: 85 },
+      { Icon: FaServer, name: "Hostinger Domain & DNS Management", level: 92 },
+      { Icon: SiClickup, name: "ClickUp Project Management", level: 85 },
       { Icon: SiFigma, name: "Figma UI/UX Design", level: 80 },
-      { Icon: FaHtml5, name: "HTML5 / CSS3 / Tailwind", level: 90 },
       { Icon: FaGithub, name: "Git, GitHub & Deployment", level: 82 },
+      { Icon: SiHubspot, name: "HubSpot CRM Management", level: 85 },
+      {
+        Icon: FaChartLine,
+        name: "Lead Tracking & Performance Reporting",
+        level: 90,
+      },
+      { Icon: FaBullhorn, name: "Meta Ads & Campaign Management", level: 90 },
+      { Icon: SiCanva, name: "Canva – Social Media Creatives", level: 90 },
     ],
   };
 
   // PROJECTS DATA
   const projects = [
     {
-      title: "Qualityveda Lead Gen Campaigns",
-      desc: "Meta & Google Ads campaigns driving high-intent B2B leads and lowering CPA.",
-      tech: ["Meta Ads", "Google Ads", "GA4", "Semrush"],
+      title: "Money King – Website Development & Complete SEO",
+      desc: "Developed and professionally optimized the company website by implementing technical SEO, on-page and off-page SEO, keyword research, competitor analysis, website audits, metadata optimization, structured data, sitemap, robots.txt, and Core Web Vitals improvements. Followed modern web development and SEO best practices to improve website performance and organic search visibility.",
+      tech: [
+        "Technical SEO",
+        "On-Page SEO",
+        "Off-Page SEO",
+        "Google Search Console",
+        "GA4",
+        "SEMrush",
+        "Screaming Frog",
+        "Next.js",
+        "TypeScript",
+      ],
       img: "/assets/Agency.avif",
-      live: "https://qualityveda.co",
-      github: "https://github.com/sumitmishra84",
+      live: "https://moneykingfinancial.com",
+      github: "#",
     },
     {
-      title: "Core Web Vitals & Advanced SEO Audit",
-      desc: "Comprehensive technical SEO overhaul, improving site speed, rankings, and indexation.",
-      tech: ["Technical SEO", "Search Console", "Semrush", "Core Web Vitals"],
+      title: "Money King – Meta Ads & Social Media Management",
+      desc: "Managed the company's digital marketing and social media presence across Facebook, Instagram, and LinkedIn. Worked on Meta Ads campaigns, audience targeting, lead generation, content planning, social media optimization, Instagram Reels management, and brand engagement to strengthen the company's online presence.",
+      tech: [
+        "Meta Ads",
+        "Facebook Marketing",
+        "Instagram Marketing",
+        "LinkedIn Management",
+        "Instagram Reels",
+        "Canva",
+        "Lead Generation",
+        "Social Media Strategy",
+      ],
       img: "/assets/Pass-Generater.avif",
-      live: "https://qualityveda.co",
-      github: "https://github.com/sumitmishra84",
+      live: "https://moneykingfinancial.com",
+      github: "#",
     },
     {
-      title: "Social Media Brand Growth",
-      desc: "End-to-end social media handling, content scheduling, and engagement campaigns.",
-      tech: ["Social Media", "Canva", "Meta Ads", "Analytics"],
+      title: "Money King – CRM & Business Operations Management",
+      desc: "Handled CRM management, lead tracking, customer data management, sales pipeline monitoring, team coordination, and follow-up activities. Supported daily business operations, maintained lead records, generated reports, and coordinated with internal teams to improve workflow efficiency and customer relationship management.",
+      tech: [
+        "CRM Management",
+        "Lead Management",
+        "Customer Data Management",
+        "Sales Operations",
+        "MIS Reporting",
+        "Team Coordination",
+        "Data Management",
+      ],
       img: "/assets/CRM.avif",
-      live: "#",
-      github: "https://github.com/sumitmishra84",
+      live: "https://moneykingfinancial.com",
+      github: "#",
     },
   ];
-
   // EXPERIENCE DATA
   const experiences = [
     {
-      company: "Qualityveda Pvt Ltd, Noida",
-      role: "Digital Marketing Executive",
-      duration: "Sep 2026 – Present",
-      desc: "Managing performance marketing campaigns (Meta Ads, Google Ads), executing Technical & On-Page SEO, fixing Core Web Vitals, and handling social media brand growth.",
-      icon: "Q",
-    },
-    {
       company: "Money King Financial Services Pvt. Ltd.",
-      role: "Digital Marketing Executive",
-      duration: "Aug 2025 – Aug 2026",
-      desc: "Handled digital marketing strategies, campaign ad setups, social media promotions, and digital platform optimizations for corporate growth.",
+      role: "SEO & Digital Marketing Executive",
+      duration: "Aug 2025 – Present",
+      desc: "Managing end-to-end SEO activities, including technical SEO, on-page and off-page optimization, keyword research, website audits, and performance tracking using Google Search Console, GA4, SEMrush, and Screaming Frog. Handling Meta Ads campaigns, Facebook, Instagram and LinkedIn management, Instagram Reels, lead generation, and CRM operations, including lead tracking, customer data management, and sales team coordination.",
       icon: "M",
     },
     {
-      company: "NIELIT Delhi",
-      role: "Digital Marketing & Web Intern",
-      duration: "Jan 2025 – Aug 2025",
-      desc: "Handled digital outreach campaigns, assisted with portal optimizations, and supported online training visibility and web registrations.",
-      icon: "N",
+      company: "Tech Helper Technology Pvt. Ltd., Bhopal",
+      role: "Frontend Developer & SEO Optimisation",
+      duration: "Mar 2025 – Jun 2025",
+      desc: "Developed responsive and user-friendly web interfaces using React.js, JavaScript, HTML, CSS, and Tailwind CSS. Worked on website optimization, on-page SEO, keyword implementation, metadata optimization, responsive design, and website performance improvements. Collaborated with the development team to build and maintain web applications while following modern frontend development and SEO best practices.",
+      icon: "T",
+    },
+    {
+      company: "Freelance",
+      role: "SEO & Digital Marketing Specialist",
+      duration: "Freelance",
+      desc: "Providing freelance SEO and digital marketing services, including keyword research, on-page SEO, technical website audits, content optimization, social media management, and digital marketing strategy. Helping businesses improve online visibility, website performance, search engine rankings, and audience engagement.",
+      icon: "F",
     },
   ];
-
   // EDUCATION DATA
   const education = [
     {
       degree: "Class 10th",
-      institution: "S.K. Inter College, Basani, UP",
+      institution: "DJMBSS LUXMANPATTI,BHADOHI, UP",
       year: "2016",
       grade: "65%",
       Icon: FaSchool,
     },
     {
       degree: "Class 12th – PCM",
-      institution: "S.K. Inter College, Basani, UP",
+      institution: "VN GIC GYANPUR , BHADOHI , UP",
       year: "2018",
       grade: "61%",
       Icon: FaGraduationCap,
     },
     {
-      degree: "Bachelor of Arts (BA)",
-      institution: "M.G.K.V.P University",
-      year: "2021",
-      grade: "52%",
+      degree: "Bachelor of Computer Applications (BCA)",
+      institution: "Om Uchcha Shiksha Sansthan, Gopiganj, Bhadohi",
+      year: "2019 - 2022",
+      grade: "73.6%",
       Icon: FaUniversity,
-    },
-    {
-      degree: "PG Diploma in Web Design",
-      institution: "Government Polytechnic College",
-      year: "2023",
-      grade: "76%",
-      Icon: FaLaptopCode,
     },
     {
       degree: "Master of Computer Applications (MCA)",
       institution: "LNCT University, Bhopal",
       year: "2023 – 2025",
-      grade: "8.89 SCGPA",
+      grade: "8.6 CGPA",
       Icon: FaLaptopCode,
     },
   ];
 
-  const navItems = ["about", "skills", "experience", "projects", "education", "contact"];
+  const navItems = [
+    "about",
+    "skills",
+    "experience",
+    "projects",
+    "education",
+    "contact",
+  ];
 
   // EMAILJS SEND FUNCTION
   const sendEmail = (e) => {
@@ -252,7 +336,7 @@ const Portfolio = () => {
         "service_ubtj4or",
         "template_mf9hrc3",
         formRef.current,
-        "buS4AOHUQ4QUE3Tq0"
+        "buS4AOHUQ4QUE3Tq0",
       )
       .then(
         () => {
@@ -262,7 +346,7 @@ const Portfolio = () => {
         (error) => {
           console.error("EmailJS Error:", error);
           alert("Failed to send. Try again.");
-        }
+        },
       );
   };
 
@@ -365,30 +449,33 @@ const Portfolio = () => {
               <h1 className="text-5xl md:text-7xl font-black leading-tight">
                 Hi, I'm <br />
                 <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                  Sumit Mishra
+                  Kishan Baranwal
                 </span>
               </h1>
               <p className="text-3xl md:text-4xl font-bold text-white">
-                Digital Marketing Executive
+                SEO & Digital Marketing Executive
               </p>
               <p className="text-lg md:text-xl text-cyan-300">
-                Performance Marketing • SEO Specialist • Social Media Handling
+                SEO Executive • Technical SEO • Keyword Research • Performance
+                Marketing • WhatsApp Marketing • GA4
               </p>
               <p className="text-gray-300 text-base md:text-lg max-w-xl">
                 Specializing in{" "}
                 <span className="text-cyan-400 font-bold">
-                  Advanced SEO, Meta/Google/Amazon Ads & Social Media Management
+                  'SEO Optimization, Keyword Research, Technical SEO Audits,
+                  Content Marketing, Social Media Marketing, and Google Ads
+                  Management'
                 </span>{" "}
-                to drive organic traffic, brand engagement, and high-converting leads.
+                to drive high-converting leads.
               </p>
 
               <div className="grid grid-cols-3 gap-4 max-w-sm">
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
-                  <h3 className="text-3xl font-bold text-cyan-400">1+</h3>
-                  <p className="text-xs text-gray-300">Experience</p>
+                  <h3 className="text-3xl font-bold text-cyan-400">2+</h3>
+                  <p className="text-xs text-gray-300">Years Experience</p>
                 </div>
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
-                  <h3 className="text-3xl font-bold text-cyan-400">15+</h3>
+                  <h3 className="text-3xl font-bold text-cyan-400">10+</h3>
                   <p className="text-xs text-gray-300">Campaigns</p>
                 </div>
                 <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-cyan-500/20">
@@ -415,12 +502,12 @@ const Portfolio = () => {
 
             <div className="flex justify-center md:justify-end">
               <div className="relative group">
-                <div className="absolute -inset-3 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-full blur-3xl opacity-50 group-hover:opacity-80 transition duration-700" />
+                <div className="absolute -inset-3 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-[50%] blur-3xl opacity-50 group-hover:opacity-80 transition duration-700" />
+
                 <img
-                  src="/assets/Sumit.png"
-                  alt="Sumit"
-                  className="relative w-72 h-72 md:w-80 md:h-80 rounded-full border-6 border-cyan-500/50 object-cover shadow-2xl animate-float-slow"
-                  onError={(e) => (e.target.style.display = "none")}
+                  src="/assets/MyProfessionalPic.png"
+                  alt="Kishan"
+                  className="relative w-80 h-[420px] md:w-[400px] md:h-[520px] rounded-[50%] border-6 border-cyan-500/50 object-contain object-center shadow-2xl animate-float-slow"
                 />
                 <div className="absolute -bottom-3 -right-3 bg-gradient-to-r from-cyan-400 to-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg animate-bounce">
                   Available
@@ -441,7 +528,10 @@ const Portfolio = () => {
           <h2 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-3">
             Expertise & Skills
           </h2>
-          <p className="text-gray-400">SEO, Performance Marketing & Social Media Strategy</p>
+          <p className="text-gray-400">
+            SEO Executive • Technical SEO • Keyword Research • Performance
+            Marketing • WhatsApp Marketing • GA4
+          </p>
         </div>
 
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
@@ -454,7 +544,7 @@ const Portfolio = () => {
                 {/* Front */}
                 <div className="absolute inset-0 backface-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-xl rounded-3xl p-8 border border-cyan-500/30 shadow-2xl overflow-y-auto">
                   <h3 className="text-2xl font-bold text-cyan-300 text-center mb-6 capitalize">
-                    {cat.replace(/([A-Z])/g, ' $1')}
+                    {cat.replace(/([A-Z])/g, " $1")}
                   </h3>
                   <div className="grid grid-cols-2 gap-4">
                     {list.map(({ Icon, name }) => (
@@ -673,7 +763,7 @@ const Portfolio = () => {
                   <div>
                     <p className="text-sm text-gray-400">Email</p>
                     <p className="text-white font-medium">
-                      sm0141136@gmail.com
+                      kishanbaranwal7521@gmail.com
                     </p>
                   </div>
                 </div>
@@ -683,7 +773,7 @@ const Portfolio = () => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">Phone</p>
-                    <p className="text-white font-medium">+91 8429081169</p>
+                    <p className="text-white font-medium">+91 7521881896</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -692,7 +782,9 @@ const Portfolio = () => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-400">Location</p>
-                    <p className="text-white font-medium">Noida, Uttar Pradesh</p>
+                    <p className="text-white font-medium">
+                      Noida, Uttar Pradesh
+                    </p>
                   </div>
                 </div>
               </div>
@@ -700,14 +792,17 @@ const Portfolio = () => {
 
             <div className="flex gap-4 justify-center">
               {[
-                { Icon: FaGithub, href: "https://github.com/sumitmishra84" },
+                {
+                  Icon: FaGithub,
+                  href: "https://github.com/KishanBaranwal01  ",
+                },
                 {
                   Icon: FaLinkedin,
-                  href: "https://www.linkedin.com/in/sumit-mishra-918813262/",
+                  href: "https://www.linkedin.com/in/sumit-mishra-918813262",
                 },
                 {
                   Icon: FaFacebook,
-                  href: "https://www.facebook.com/profile.php?id=100053516353949",
+                  href: "https://www.facebook.com/krisna.baranwal.3",
                 },
               ].map(({ Icon, href }, i) => (
                 <a
@@ -800,13 +895,14 @@ const Portfolio = () => {
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f172a] to-transparent" />
         <div className="relative z-10 text-center">
           <h3 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 mb-2">
-            Sumit Mishra
+            Kishan Baranwal
           </h3>
           <p className="text-gray-400 mb-8">
-            Digital Marketing Executive • Advanced SEO • Social Media Handling
+            SEO Executive • Technical SEO • Keyword Research • Performance
+            Marketing • WhatsApp Marketing • GA4
           </p>
           <p className="text-sm text-gray-500">
-            © 2026 Sumit Mishra. All rights reserved.
+            © 2026 Kishan Baranwal. All rights reserved.
           </p>
         </div>
       </footer>
