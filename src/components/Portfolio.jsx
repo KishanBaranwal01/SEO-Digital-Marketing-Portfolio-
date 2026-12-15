@@ -292,14 +292,14 @@ const Portfolio = () => {
       degree: "Class 10th",
       institution: "DJMBSS LUXMANPATTI,BHADOHI, UP",
       year: "2016",
-      grade: "65%",
+      grade: "84.5%",
       Icon: FaSchool,
     },
     {
       degree: "Class 12th – PCM",
       institution: "VN GIC GYANPUR , BHADOHI , UP",
       year: "2018",
-      grade: "61%",
+      grade: "68.2%",
       Icon: FaGraduationCap,
     },
     {
